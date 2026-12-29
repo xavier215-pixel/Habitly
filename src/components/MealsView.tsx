@@ -481,7 +481,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
   return (
     <div className="space-y-8">
       {/* Editorial Cover Banner */}
-      <div className="relative rounded-2xl overflow-hidden border border-[#E4E7E4] dark:border-[#262D29] h-48 sm:h-56 bg-[#E8ECE9] dark:bg-[#161B19]">
+      <div className="relative rounded-2xl overflow-hidden border border-[#E4E7E4] dark:border-[#242D47] h-48 sm:h-56 bg-[#E8ECE9] dark:bg-[#121727]">
         {!coverFailed ? (
           <img
             src={MEAL_COVER}
@@ -491,7 +491,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#ECF3F0] to-[#DCE4DF] dark:from-[#16221D] dark:to-[#111614]" />
+          <div className="w-full h-full bg-gradient-to-br from-[#ECF3F0] to-[#DCE4DF] dark:from-[#18142B] dark:to-[#121727]" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent flex flex-col justify-end p-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -526,29 +526,29 @@ export const MealsView: React.FC<MealsViewProps> = ({
 
       {/* 4-Stat Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-4">
-          <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2]">Meals planned</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141916] dark:text-[#EEF2EF]">
+        <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-4">
+          <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7]">Meals planned</p>
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141916] dark:text-[#F4F5FF]">
             {totalPlanned}
           </p>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-4">
-          <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2]">Prepped</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#1F5E45] dark:text-[#63C09A]">
+        <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-4">
+          <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7]">Prepped</p>
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#1F5E45] dark:text-[#9B6CFF]">
             {totalPrepped}/{totalPlanned}
           </p>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-4">
-          <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2]">Avg daily intake</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141916] dark:text-[#EEF2EF]">
+        <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-4">
+          <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7]">Avg daily intake</p>
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141916] dark:text-[#F4F5FF]">
             {avgDailyCalories.toLocaleString()}
-            <span className="ml-1 text-xs font-sans font-normal text-[#5A625D] dark:text-[#9EA8A2]">
+            <span className="ml-1 text-xs font-sans font-normal text-[#5A625D] dark:text-[#9EA7C7]">
               kcal
             </span>
           </p>
-          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#5A625D] dark:text-[#9EA8A2]">
+          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#5A625D] dark:text-[#9EA7C7]">
             {avgDailyProtein}g protein / day
           </p>
         </div>
@@ -556,18 +556,18 @@ export const MealsView: React.FC<MealsViewProps> = ({
         <button
           type="button"
           onClick={() => setSubTab('grocery')}
-          className="text-left rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-4 hover:border-[#1F5E45]/50 dark:hover:border-[#3F9E78]/50 transition-colors"
+          className="text-left rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-4 hover:border-[#1F5E45]/50 dark:hover:border-[#9B6CFF]/50 transition-colors"
         >
-          <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2]">Grocery items left</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141916] dark:text-[#EEF2EF]">
+          <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7]">Grocery items left</p>
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141916] dark:text-[#F4F5FF]">
             {groceryRemaining}
           </p>
         </button>
       </div>
 
       {/* Sub-tabs + Week switcher */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E4E7E4] dark:border-[#262D29]">
-        <div className="flex items-center gap-1 p-1 rounded-lg bg-[#ECEFEC] dark:bg-[#1A201D] overflow-x-auto max-w-full">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E4E7E4] dark:border-[#242D47]">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-black/[0.05] dark:bg-[#1B2236]/75 backdrop-blur-md overflow-x-auto max-w-full">
           {SUB_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -575,8 +575,8 @@ export const MealsView: React.FC<MealsViewProps> = ({
               onClick={() => setSubTab(tab.id)}
               className={`min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 subTab === tab.id
-                  ? 'bg-white dark:bg-[#262E2A] text-[#141916] dark:text-[#EEF2EF] shadow-xs'
-                  : 'text-[#5A625D] dark:text-[#9EA8A2] hover:text-[#141916] dark:hover:text-[#EEF2EF]'
+                  ? 'bg-white dark:bg-[#252E47] text-[#141916] dark:text-[#F4F5FF] shadow-xs'
+                  : 'text-[#5A625D] dark:text-[#9EA7C7] hover:text-[#141916] dark:hover:text-[#F4F5FF]'
               }`}
             >
               {tab.label}
@@ -590,18 +590,18 @@ export const MealsView: React.FC<MealsViewProps> = ({
               type="button"
               onClick={() => setWeekStart((w) => subWeeks(w, 1))}
               aria-label="Previous week"
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-[#E4E7E4] dark:border-[#262D29] text-[#5A625D] dark:text-[#9EA8A2] hover:bg-white dark:hover:bg-[#161B19]"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-[#E4E7E4] dark:border-[#242D47] text-[#5A625D] dark:text-[#9EA7C7] hover:bg-white dark:hover:bg-[#121727]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="min-w-[132px] text-center text-xs font-mono font-medium tabular-nums text-[#141916] dark:text-[#EEF2EF] whitespace-nowrap">
+            <span className="min-w-[132px] text-center text-xs font-mono font-medium tabular-nums text-[#141916] dark:text-[#F4F5FF] whitespace-nowrap">
               {weekRangeLabel}
             </span>
             <button
               type="button"
               onClick={() => setWeekStart((w) => addWeeks(w, 1))}
               aria-label="Next week"
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-[#E4E7E4] dark:border-[#262D29] text-[#5A625D] dark:text-[#9EA8A2] hover:bg-white dark:hover:bg-[#161B19]"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-[#E4E7E4] dark:border-[#242D47] text-[#5A625D] dark:text-[#9EA7C7] hover:bg-white dark:hover:bg-[#121727]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -609,7 +609,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setWeekStart(startOfWeek(new Date(), { weekStartsOn: 1 }))}
-                className="min-h-[40px] px-3 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF] hover:bg-white dark:hover:bg-[#161B19] whitespace-nowrap"
+                className="min-h-[40px] px-3 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF] hover:bg-white dark:hover:bg-[#121727] whitespace-nowrap"
               >
                 This week
               </button>
@@ -622,11 +622,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
       {subTab === 'plan' && (
         <div className="space-y-6">
           {weekPlans.length === 0 && (
-            <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-8 text-center">
-              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#EEF2EF]">
+            <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-8 text-center">
+              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 Plan your meals for {weekRangeLabel}
               </h3>
-              <p className="mt-2 text-sm text-[#5A625D] dark:text-[#9EA8A2] max-w-md mx-auto">
+              <p className="mt-2 text-sm text-[#5A625D] dark:text-[#9EA7C7] max-w-md mx-auto">
                 Add meals to any day below, or load a balanced starter week with recipes, prep
                 tasks, and a ready-to-shop grocery list.
               </p>
@@ -634,16 +634,16 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => openNewPlan(dateKey(weekStart), 'breakfast')}
-                  className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F] hover:opacity-90 whitespace-nowrap"
+                  className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14] hover:opacity-90 whitespace-nowrap"
                 >
                   Create meal
                 </button>
                 <button
                   type="button"
                   onClick={() => onLoadStarterMealWeek(weekStart)}
-                  className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF] hover:bg-[#F2F4F2] dark:hover:bg-[#232A27] inline-flex items-center gap-2 whitespace-nowrap"
+                  className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF] hover:bg-[#F2F4F2] dark:hover:bg-[#1B2236] inline-flex items-center gap-2 whitespace-nowrap"
                 >
-                  <Sparkles className="w-4 h-4 text-[#1F5E45] dark:text-[#63C09A]" />
+                  <Sparkles className="w-4 h-4 text-[#1F5E45] dark:text-[#9B6CFF]" />
                   Load balanced starter week
                 </button>
               </div>
@@ -661,23 +661,23 @@ export const MealsView: React.FC<MealsViewProps> = ({
               return (
                 <section
                   key={dKey}
-                  className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-4 sm:p-5 space-y-4"
+                  className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-4 sm:p-5 space-y-4"
                 >
-                  <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#ECEFEC] dark:border-[#232A27]">
+                  <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
                     <div className="flex items-baseline gap-2.5 min-w-0">
-                      <h3 className="font-display text-sm sm:text-base font-semibold text-[#141916] dark:text-[#EEF2EF]">
+                      <h3 className="font-display text-sm sm:text-base font-semibold text-[#141916] dark:text-[#F4F5FF]">
                         {format(day, 'EEEE')}
                       </h3>
-                      <span className="font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA8A2]">
+                      <span className="font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA7C7]">
                         {format(day, 'MMM d')}
                       </span>
                       {isToday && (
-                        <span className="text-xs font-medium text-[#1F5E45] dark:text-[#63C09A]">
+                        <span className="text-xs font-medium text-[#1F5E45] dark:text-[#9B6CFF]">
                           · Today
                         </span>
                       )}
                     </div>
-                    <p className="font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA8A2] shrink-0">
+                    <p className="font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA7C7] shrink-0">
                       {dayCals > 0 ? `${dayCals.toLocaleString()} kcal · ${dayProtein}g protein` : 'No meals yet'}
                     </p>
                   </div>
@@ -688,17 +688,17 @@ export const MealsView: React.FC<MealsViewProps> = ({
                       return (
                         <div
                           key={slot}
-                          className="rounded-lg bg-[#F7F8F7] dark:bg-[#111513] border border-[#E4E7E4] dark:border-[#232A27] p-3 flex flex-col gap-2 min-h-[112px]"
+                          className="rounded-lg bg-[#F7F8F7] dark:bg-[#0C0F1C] border border-[#E4E7E4] dark:border-[#1B2236] p-3 flex flex-col gap-2 min-h-[112px]"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-medium uppercase tracking-wide text-[#5A625D] dark:text-[#9EA8A2]">
+                            <span className="text-[11px] font-medium uppercase tracking-wide text-[#5A625D] dark:text-[#9EA7C7]">
                               {label}
                             </span>
                             <button
                               type="button"
                               onClick={() => openNewPlan(dKey, slot)}
                               aria-label={`Add ${label} on ${format(day, 'EEEE')}`}
-                              className="min-h-[28px] min-w-[28px] flex items-center justify-center rounded-md text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#E4E7E4] dark:hover:bg-[#232A27] hover:text-[#141916] dark:hover:text-[#EEF2EF]"
+                              className="min-h-[28px] min-w-[28px] flex items-center justify-center rounded-md text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#E4E7E4] dark:hover:bg-[#1B2236] hover:text-[#141916] dark:hover:text-[#F4F5FF]"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -708,7 +708,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                             <button
                               type="button"
                               onClick={() => openNewPlan(dKey, slot)}
-                              className="flex-1 flex items-center justify-center text-xs text-[#6B746E] dark:text-[#78847D] hover:text-[#1F5E45] dark:hover:text-[#63C09A] transition-colors rounded-md"
+                              className="flex-1 flex items-center justify-center text-xs text-[#6B746E] dark:text-[#6D7799] hover:text-[#1F5E45] dark:hover:text-[#9B6CFF] transition-colors rounded-md"
                             >
                               + Add {label.toLowerCase()}
                             </button>
@@ -717,7 +717,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                               {slotEntries.map((entry) => (
                                 <div
                                   key={entry.id}
-                                  className="rounded-md bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-2.5 space-y-2"
+                                  className="rounded-md bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-2.5 space-y-2"
                                 >
                                   <button
                                     type="button"
@@ -727,25 +727,25 @@ export const MealsView: React.FC<MealsViewProps> = ({
                                     <p
                                       className={`text-xs font-semibold leading-snug ${
                                         entry.prepped
-                                          ? 'text-[#1F5E45] dark:text-[#63C09A]'
-                                          : 'text-[#141916] dark:text-[#EEF2EF]'
+                                          ? 'text-[#1F5E45] dark:text-[#9B6CFF]'
+                                          : 'text-[#141916] dark:text-[#F4F5FF]'
                                       }`}
                                     >
                                       {entry.title}
                                     </p>
-                                    <p className="mt-1 font-mono text-[11px] tabular-nums text-[#5A625D] dark:text-[#9EA8A2]">
+                                    <p className="mt-1 font-mono text-[11px] tabular-nums text-[#5A625D] dark:text-[#9EA7C7]">
                                       {entry.calories} kcal · {entry.proteinGrams}g P
                                     </p>
                                   </button>
 
-                                  <div className="flex items-center justify-between gap-1 pt-1.5 border-t border-[#ECEFEC] dark:border-[#232A27]">
+                                  <div className="flex items-center justify-between gap-1 pt-1.5 border-t border-black/[0.06] dark:border-white/[0.08]">
                                     <button
                                       type="button"
                                       onClick={() => onToggleMealPrepped(entry, !entry.prepped)}
                                       className={`min-h-[30px] px-2 rounded-md text-[11px] font-medium inline-flex items-center gap-1 transition-colors whitespace-nowrap ${
                                         entry.prepped
-                                          ? 'bg-[#ECF3F0] dark:bg-[#1A2B24] text-[#1F5E45] dark:text-[#63C09A]'
-                                          : 'text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#ECEFEC] dark:hover:bg-[#232A27]'
+                                          ? 'bg-[#ECF3F0] dark:bg-[#1E1736] text-[#1F5E45] dark:text-[#9B6CFF]'
+                                          : 'text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#ECEFEC] dark:hover:bg-[#1B2236]'
                                       }`}
                                     >
                                       <Check className="w-3 h-3" strokeWidth={2.5} />
@@ -786,10 +786,10 @@ export const MealsView: React.FC<MealsViewProps> = ({
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 Batch prep checklist
               </h3>
-              <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2] mt-0.5">
+              <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7] mt-0.5">
                 Schedule prep sessions for {weekRangeLabel} and export them to Apple or Google Calendar.
               </p>
             </div>
@@ -797,15 +797,15 @@ export const MealsView: React.FC<MealsViewProps> = ({
               <button
                 type="button"
                 onClick={handleGeneratePrepTasks}
-                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF] hover:bg-white dark:hover:bg-[#161B19] inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF] hover:bg-white dark:hover:bg-[#121727] inline-flex items-center gap-1.5 whitespace-nowrap"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#1F5E45] dark:text-[#63C09A]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#1F5E45] dark:text-[#9B6CFF]" />
                 Auto-generate from unprepped
               </button>
               <button
                 type="button"
                 onClick={openNewPrep}
-                className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add prep task
@@ -814,11 +814,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
           </div>
 
           {weekPrepTasks.length === 0 ? (
-            <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-10 text-center">
-              <h4 className="font-display text-sm font-semibold text-[#141916] dark:text-[#EEF2EF]">
+            <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-10 text-center">
+              <h4 className="font-display text-sm font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 No prep sessions scheduled for this week
               </h4>
-              <p className="mt-2 text-xs text-[#5A625D] dark:text-[#9EA8A2] max-w-md mx-auto">
+              <p className="mt-2 text-xs text-[#5A625D] dark:text-[#9EA7C7] max-w-md mx-auto">
                 Create a batch-cooking block or auto-generate tasks from the unprepped meals in your
                 weekly plan.
               </p>
@@ -826,25 +826,25 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 <button
                   type="button"
                   onClick={openNewPrep}
-                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
                 >
                   Add prep task
                 </button>
                 <button
                   type="button"
                   onClick={handleGeneratePrepTasks}
-                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
                 >
                   Auto-generate from unprepped
                 </button>
               </div>
             </div>
           ) : (
-            <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] divide-y divide-[#ECEFEC] dark:divide-[#232A27]">
+            <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] divide-y divide-black/[0.06] dark:divide-white/[0.07]">
               {weekPrepTasks.map((task) => (
                 <div
                   key={task.id}
-                  className="flex items-center gap-4 px-4 sm:px-5 py-4 hover:bg-[#FAFBF9] dark:hover:bg-[#1A201D] transition-colors"
+                  className="flex items-center gap-4 px-4 sm:px-5 py-4 hover:bg-[#FAFBF9] dark:hover:bg-[#1B2236] transition-colors"
                 >
                   <button
                     type="button"
@@ -853,8 +853,8 @@ export const MealsView: React.FC<MealsViewProps> = ({
                     aria-pressed={task.completed}
                     className={`min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center shrink-0 border-2 transition-colors ${
                       task.completed
-                        ? 'bg-[#1F5E45] dark:bg-[#3F9E78] border-[#1F5E45] dark:border-[#3F9E78] text-white dark:text-[#0B120F]'
-                        : 'border-[#C5CCC7] dark:border-[#3C4641] hover:border-[#1F5E45] dark:hover:border-[#3F9E78]'
+                        ? 'bg-[#1F5E45] dark:bg-[#9B6CFF] border-[#1F5E45] dark:border-[#9B6CFF] text-white dark:text-[#090B14]'
+                        : 'border-[#C5CCC7] dark:border-[#3B4970] hover:border-[#1F5E45] dark:hover:border-[#9B6CFF]'
                     }`}
                   >
                     {task.completed && <Check className="w-5 h-5" strokeWidth={2.5} />}
@@ -864,13 +864,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                     <p
                       className={`text-sm font-medium truncate ${
                         task.completed
-                          ? 'line-through text-[#7B847E] dark:text-[#6E7872]'
-                          : 'text-[#141916] dark:text-[#EEF2EF]'
+                          ? 'line-through text-[#7B847E] dark:text-[#6D7799]'
+                          : 'text-[#141916] dark:text-[#F4F5FF]'
                       }`}
                     >
                       {task.title}
                     </p>
-                    <div className="mt-1 flex items-center flex-wrap gap-x-2 gap-y-0.5 text-xs text-[#5A625D] dark:text-[#9EA8A2]">
+                    <div className="mt-1 flex items-center flex-wrap gap-x-2 gap-y-0.5 text-xs text-[#5A625D] dark:text-[#9EA7C7]">
                       <span>{DAY_LABELS[task.scheduledDay]}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums">{task.scheduledTime}</span>
@@ -881,12 +881,12 @@ export const MealsView: React.FC<MealsViewProps> = ({
                       {task.googleEventId && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#1F5E45] dark:text-[#63C09A]">Synced to Google</span>
+                          <span className="text-[#1F5E45] dark:text-[#9B6CFF]">Synced to Google</span>
                         </>
                       )}
                     </div>
                     {task.notes && (
-                      <p className="mt-1 text-xs text-[#6B746E] dark:text-[#78847D] truncate">
+                      <p className="mt-1 text-xs text-[#6B746E] dark:text-[#6D7799] truncate">
                         {task.notes}
                       </p>
                     )}
@@ -898,7 +898,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                       onClick={() => onSyncPrepToGoogle(task)}
                       title="Sync to Google Calendar"
                       aria-label={`Sync ${task.title} to Google Calendar`}
-                      className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#ECEFEC] dark:hover:bg-[#232A27]"
+                      className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#ECEFEC] dark:hover:bg-[#1B2236]"
                     >
                       <CalendarPlus className="w-4 h-4" />
                     </button>
@@ -906,7 +906,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                       type="button"
                       onClick={() => openEditPrep(task)}
                       aria-label={`Edit ${task.title}`}
-                      className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#ECEFEC] dark:hover:bg-[#232A27]"
+                      className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#ECEFEC] dark:hover:bg-[#1B2236]"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -916,7 +916,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                         setConfirmDelete({ kind: 'prep', id: task.id, title: task.title })
                       }
                       aria-label={`Delete ${task.title}`}
-                      className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#FEF2F2] dark:hover:bg-[#2A1515] hover:text-[#B91C1C]"
+                      className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#FEF2F2] dark:hover:bg-[#2A1515] hover:text-[#B91C1C]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -933,10 +933,10 @@ export const MealsView: React.FC<MealsViewProps> = ({
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 Grocery list
               </h3>
-              <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2] mt-0.5">
+              <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7] mt-0.5">
                 Deduplicated ingredients from your planned meals for {weekRangeLabel}.
               </p>
             </div>
@@ -944,7 +944,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
               <button
                 type="button"
                 onClick={handleGenerateGroceries}
-                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <ShoppingBasket className="w-3.5 h-3.5" />
                 Generate from week&apos;s meals
@@ -953,7 +953,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 type="button"
                 onClick={handleCopyGroceries}
                 disabled={weekGroceries.length === 0}
-                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF] disabled:opacity-45 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF] disabled:opacity-45 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Copy className="w-3.5 h-3.5" />
                 Copy list
@@ -962,7 +962,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 type="button"
                 onClick={handleClearCheckedGroceries}
                 disabled={!weekGroceries.some((g) => g.checked)}
-                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF] disabled:opacity-45 whitespace-nowrap"
+                className="min-h-[40px] px-3.5 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF] disabled:opacity-45 whitespace-nowrap"
               >
                 Clear checked
               </button>
@@ -976,11 +976,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
               value={newGroceryName}
               onChange={(e) => setNewGroceryName(e.target.value)}
               placeholder="Add custom item (e.g., Olive oil, Greek yogurt)"
-              className="flex-1 min-h-[42px] px-3.5 rounded-lg bg-white dark:bg-[#161B19] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF] focus:outline-none focus:ring-2 focus:ring-[#1F5E45] dark:focus:ring-[#3F9E78]"
+              className="flex-1 min-h-[42px] px-3.5 rounded-lg bg-white dark:bg-[#121727] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF] focus:outline-none focus:ring-2 focus:ring-[#1F5E45] dark:focus:ring-[#9B6CFF]"
             />
             <button
               type="submit"
-              className="min-h-[42px] px-4 rounded-lg border border-[#D7DDD8] dark:border-[#323C37] bg-white dark:bg-[#161B19] text-sm font-medium text-[#141916] dark:text-[#EEF2EF] hover:bg-[#F2F4F2] dark:hover:bg-[#232A27] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="min-h-[42px] px-4 rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] bg-white dark:bg-[#121727] text-sm font-medium text-[#141916] dark:text-[#F4F5FF] hover:bg-[#F2F4F2] dark:hover:bg-[#1B2236] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
               Add item
@@ -988,21 +988,21 @@ export const MealsView: React.FC<MealsViewProps> = ({
           </form>
 
           {weekGroceries.length === 0 ? (
-            <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-10 text-center">
-              <p className="text-sm font-medium text-[#141916] dark:text-[#EEF2EF]">
+            <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-10 text-center">
+              <p className="text-sm font-medium text-[#141916] dark:text-[#F4F5FF]">
                 Your grocery list for this week is empty
               </p>
-              <p className="mt-1.5 text-xs text-[#5A625D] dark:text-[#9EA8A2]">
+              <p className="mt-1.5 text-xs text-[#5A625D] dark:text-[#9EA7C7]">
                 Add items above or click &ldquo;Generate from week&apos;s meals&rdquo; to pull every
                 ingredient automatically.
               </p>
             </div>
           ) : (
-            <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] divide-y divide-[#ECEFEC] dark:divide-[#232A27]">
+            <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] divide-y divide-black/[0.06] dark:divide-white/[0.07]">
               {weekGroceries.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center gap-3 px-4 py-3 hover:bg-[#FAFBF9] dark:hover:bg-[#1A201D]"
+                  className="flex items-center gap-3 px-4 py-3 hover:bg-[#FAFBF9] dark:hover:bg-[#1B2236]"
                 >
                   <button
                     type="button"
@@ -1010,8 +1010,8 @@ export const MealsView: React.FC<MealsViewProps> = ({
                     aria-label={item.checked ? `Uncheck ${item.name}` : `Check ${item.name}`}
                     className={`min-h-[36px] min-w-[36px] rounded-full flex items-center justify-center shrink-0 border-2 transition-colors ${
                       item.checked
-                        ? 'bg-[#1F5E45] dark:bg-[#3F9E78] border-[#1F5E45] dark:border-[#3F9E78] text-white dark:text-[#0B120F]'
-                        : 'border-[#C5CCC7] dark:border-[#3C4641]'
+                        ? 'bg-[#1F5E45] dark:bg-[#9B6CFF] border-[#1F5E45] dark:border-[#9B6CFF] text-white dark:text-[#090B14]'
+                        : 'border-[#C5CCC7] dark:border-[#3B4970]'
                     }`}
                   >
                     {item.checked && <Check className="w-4 h-4" strokeWidth={2.5} />}
@@ -1019,13 +1019,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   <span
                     className={`flex-1 text-sm ${
                       item.checked
-                        ? 'line-through text-[#7B847E] dark:text-[#6E7872]'
-                        : 'text-[#141916] dark:text-[#EEF2EF]'
+                        ? 'line-through text-[#7B847E] dark:text-[#6D7799]'
+                        : 'text-[#141916] dark:text-[#F4F5FF]'
                     }`}
                   >
                     {item.name}
                     {item.custom && (
-                      <span className="ml-2 text-xs text-[#6B746E] dark:text-[#78847D]">
+                      <span className="ml-2 text-xs text-[#6B746E] dark:text-[#6D7799]">
                         · Custom
                       </span>
                     )}
@@ -1050,17 +1050,17 @@ export const MealsView: React.FC<MealsViewProps> = ({
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 Saved recipes
               </h3>
-              <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2] mt-0.5">
+              <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7] mt-0.5">
                 Build a reusable library of go-to meals to drop into any day of your weekly plan.
               </p>
             </div>
             <button
               type="button"
               onClick={openNewRecipe}
-              className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               New recipe
@@ -1068,11 +1068,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
           </div>
 
           {meals.length === 0 ? (
-            <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-10 text-center">
-              <p className="text-sm font-medium text-[#141916] dark:text-[#EEF2EF]">
+            <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-10 text-center">
+              <p className="text-sm font-medium text-[#141916] dark:text-[#F4F5FF]">
                 No saved recipes yet
               </p>
-              <p className="mt-1.5 text-xs text-[#5A625D] dark:text-[#9EA8A2] max-w-md mx-auto">
+              <p className="mt-1.5 text-xs text-[#5A625D] dark:text-[#9EA7C7] max-w-md mx-auto">
                 Save your favorite breakfasts, lunches, dinners, and snacks here for one-click meal
                 planning.
               </p>
@@ -1080,14 +1080,14 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 <button
                   type="button"
                   onClick={openNewRecipe}
-                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
                 >
                   Create recipe
                 </button>
                 <button
                   type="button"
                   onClick={() => onLoadStarterMealWeek(weekStart)}
-                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+                  className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
                 >
                   Load starter recipes &amp; week
                 </button>
@@ -1098,14 +1098,14 @@ export const MealsView: React.FC<MealsViewProps> = ({
               {meals.map((recipe) => (
                 <div
                   key={recipe.id}
-                  className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-5 flex flex-col gap-4"
+                  className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-5 flex flex-col gap-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h4 className="font-display text-base font-semibold text-[#141916] dark:text-[#EEF2EF] truncate">
+                      <h4 className="font-display text-base font-semibold text-[#141916] dark:text-[#F4F5FF] truncate">
                         {recipe.title}
                       </h4>
-                      <p className="mt-1 text-xs text-[#5A625D] dark:text-[#9EA8A2]">
+                      <p className="mt-1 text-xs text-[#5A625D] dark:text-[#9EA7C7]">
                         <span>{slotLabel(recipe.slot)}</span> ·{' '}
                         <span className="font-mono tabular-nums">{recipe.prepMinutes} min</span> ·{' '}
                         <span className="font-mono tabular-nums">
@@ -1118,7 +1118,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                         type="button"
                         onClick={() => openEditRecipe(recipe)}
                         aria-label={`Edit ${recipe.title}`}
-                        className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-[#5A625D] hover:bg-[#ECEFEC] dark:hover:bg-[#232A27]"
+                        className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-[#5A625D] hover:bg-[#ECEFEC] dark:hover:bg-[#1B2236]"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>
@@ -1135,18 +1135,18 @@ export const MealsView: React.FC<MealsViewProps> = ({
                     </div>
                   </div>
 
-                  <p className="font-mono text-xs tabular-nums text-[#141916] dark:text-[#EEF2EF]">
+                  <p className="font-mono text-xs tabular-nums text-[#141916] dark:text-[#F4F5FF]">
                     {recipe.calories} kcal · {recipe.proteinGrams}g protein · {recipe.carbsGrams}g carbs ·{' '}
                     {recipe.fatGrams}g fat
                   </p>
 
                   {recipe.ingredients.length > 0 && (
-                    <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2] line-clamp-2">
+                    <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7] line-clamp-2">
                       Ingredients: {recipe.ingredients.join(', ')}
                     </p>
                   )}
 
-                  <div className="mt-auto pt-3 border-t border-[#ECEFEC] dark:border-[#232A27]">
+                  <div className="mt-auto pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
                     <button
                       type="button"
                       onClick={() => {
@@ -1154,7 +1154,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                         setAssignDate(dateKey(weekStart));
                         setAssignSlot(recipe.slot);
                       }}
-                      className="min-h-[38px] w-full px-3 rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-xs font-medium text-[#1F5E45] dark:text-[#63C09A] hover:bg-[#ECF3F0] dark:hover:bg-[#1A2B24] transition-colors"
+                      className="min-h-[38px] w-full px-3 rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-xs font-medium text-[#1F5E45] dark:text-[#9B6CFF] hover:bg-[#ECF3F0] dark:hover:bg-[#1E1736] transition-colors"
                     >
                       Assign to day
                     </button>
@@ -1169,16 +1169,16 @@ export const MealsView: React.FC<MealsViewProps> = ({
       {/* ADD / EDIT MEAL PLAN MODAL */}
       {editingPlan && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060D]/60 backdrop-blur-md p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSubmitPlan}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-6 shadow-xl space-y-4"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-6 shadow-xl space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 {isNewPlan ? 'Add planned meal' : 'Edit planned meal'}
               </h3>
               <button
@@ -1193,13 +1193,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
 
             {isNewPlan && meals.length > 0 && (
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Start from saved recipe (optional)
                 </label>
                 <select
                   value={editingPlan.mealId}
                   onChange={(e) => applySavedRecipeToPlan(e.target.value)}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
                 >
                   <option value="">Custom meal...</option>
                   {meals.map((m) => (
@@ -1213,7 +1213,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Date
                 </label>
                 <input
@@ -1221,11 +1221,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   required
                   value={editingPlan.date}
                   onChange={(e) => setEditingPlan({ ...editingPlan, date: e.target.value })}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Meal slot
                 </label>
                 <select
@@ -1233,7 +1233,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPlan({ ...editingPlan, slot: e.target.value as MealSlot })
                   }
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
                 >
                   {MEAL_SLOTS.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -1245,7 +1245,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Meal title
               </label>
               <input
@@ -1255,13 +1255,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={editingPlan.title}
                 onChange={(e) => setEditingPlan({ ...editingPlan, title: e.target.value })}
                 placeholder="Lemon Herb Salmon Bowl"
-                className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Calories
                 </label>
                 <input
@@ -1272,11 +1272,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPlan({ ...editingPlan, calories: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Protein (g)
                 </label>
                 <input
@@ -1287,11 +1287,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPlan({ ...editingPlan, proteinGrams: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Carbs (g)
                 </label>
                 <input
@@ -1302,11 +1302,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPlan({ ...editingPlan, carbsGrams: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Fat (g)
                 </label>
                 <input
@@ -1317,14 +1317,14 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPlan({ ...editingPlan, fatGrams: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Prep time (min)
                 </label>
                 <input
@@ -1335,11 +1335,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPlan({ ...editingPlan, prepMinutes: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Prep reward pts
                 </label>
                 <input
@@ -1350,13 +1350,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPlan({ ...editingPlan, pointsReward: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Ingredients (one per line or comma-separated)
               </label>
               <textarea
@@ -1364,12 +1364,12 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={planIngredientsText}
                 onChange={(e) => setPlanIngredientsText(e.target.value)}
                 placeholder={'Salmon fillet\nQuinoa\nBroccoli florets\nLemon'}
-                className="w-full px-3 py-2 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Prep notes (optional)
               </label>
               <input
@@ -1378,12 +1378,12 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={editingPlan.notes}
                 onChange={(e) => setEditingPlan({ ...editingPlan, notes: e.target.value })}
                 placeholder="Roast broccoli at 200C for 18 min"
-                className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
             {isNewPlan && (
-              <label className="flex items-center gap-2.5 text-sm text-[#141916] dark:text-[#EEF2EF] cursor-pointer">
+              <label className="flex items-center gap-2.5 text-sm text-[#141916] dark:text-[#F4F5FF] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={saveAlsoAsRecipe}
@@ -1394,18 +1394,18 @@ export const MealsView: React.FC<MealsViewProps> = ({
               </label>
             )}
 
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#262D29]">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#242D47]">
               <button
                 type="button"
                 onClick={() => setEditingPlan(null)}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
               >
                 {saving ? 'Saving...' : isNewPlan ? 'Add meal' : 'Save changes'}
               </button>
@@ -1417,16 +1417,16 @@ export const MealsView: React.FC<MealsViewProps> = ({
       {/* ADD / EDIT RECIPE MODAL */}
       {editingRecipe && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060D]/60 backdrop-blur-md p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSubmitRecipe}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-6 shadow-xl space-y-4"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-6 shadow-xl space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 {isNewRecipe ? 'New saved recipe' : 'Edit recipe'}
               </h3>
               <button
@@ -1440,7 +1440,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Recipe title
               </label>
               <input
@@ -1450,13 +1450,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={editingRecipe.title}
                 onChange={(e) => setEditingRecipe({ ...editingRecipe, title: e.target.value })}
                 placeholder="Mediterranean Chickpea Bowl"
-                className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Default slot
                 </label>
                 <select
@@ -1464,7 +1464,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingRecipe({ ...editingRecipe, slot: e.target.value as MealSlot })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
                 >
                   {MEAL_SLOTS.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -1474,7 +1474,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Prep (min)
                 </label>
                 <input
@@ -1485,11 +1485,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingRecipe({ ...editingRecipe, prepMinutes: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Servings
                 </label>
                 <input
@@ -1500,14 +1500,14 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingRecipe({ ...editingRecipe, servings: Number(e.target.value) || 1 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Calories
                 </label>
                 <input
@@ -1518,11 +1518,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingRecipe({ ...editingRecipe, calories: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Protein (g)
                 </label>
                 <input
@@ -1536,11 +1536,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                       proteinGrams: Number(e.target.value) || 0,
                     })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Carbs (g)
                 </label>
                 <input
@@ -1551,11 +1551,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingRecipe({ ...editingRecipe, carbsGrams: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Fat (g)
                 </label>
                 <input
@@ -1566,13 +1566,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingRecipe({ ...editingRecipe, fatGrams: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Ingredients (one per line or comma-separated)
               </label>
               <textarea
@@ -1580,12 +1580,12 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={recipeIngredientsText}
                 onChange={(e) => setRecipeIngredientsText(e.target.value)}
                 placeholder={'Canned chickpeas\nCucumber\nCherry tomatoes\nFeta cheese'}
-                className="w-full px-3 py-2 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full px-3 py-2 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Notes (optional)
               </label>
               <input
@@ -1594,22 +1594,22 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={editingRecipe.notes}
                 onChange={(e) => setEditingRecipe({ ...editingRecipe, notes: e.target.value })}
                 placeholder="Stores well for up to 4 days"
-                className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#262D29]">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#242D47]">
               <button
                 type="button"
                 onClick={() => setEditingRecipe(null)}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
               >
                 {saving ? 'Saving...' : isNewRecipe ? 'Save recipe' : 'Save changes'}
               </button>
@@ -1621,16 +1621,16 @@ export const MealsView: React.FC<MealsViewProps> = ({
       {/* ASSIGN RECIPE MODAL */}
       {assigningRecipe && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060D]/60 backdrop-blur-md p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleConfirmAssignRecipe}
-            className="w-full max-w-md rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-6 shadow-xl space-y-4"
+            className="w-full max-w-md rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-6 shadow-xl space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 Assign to meal plan
               </h3>
               <button
@@ -1642,12 +1642,12 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-sm text-[#5A625D] dark:text-[#9EA8A2]">
-              Add <span className="font-medium text-[#141916] dark:text-[#EEF2EF]">{assigningRecipe.title}</span> to your calendar.
+            <p className="text-sm text-[#5A625D] dark:text-[#9EA7C7]">
+              Add <span className="font-medium text-[#141916] dark:text-[#F4F5FF]">{assigningRecipe.title}</span> to your calendar.
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Date
                 </label>
                 <input
@@ -1655,17 +1655,17 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   required
                   value={assignDate}
                   onChange={(e) => setAssignDate(e.target.value)}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Slot
                 </label>
                 <select
                   value={assignSlot}
                   onChange={(e) => setAssignSlot(e.target.value as MealSlot)}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
                 >
                   {MEAL_SLOTS.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -1675,18 +1675,18 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 </select>
               </div>
             </div>
-            <div className="flex justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#262D29]">
+            <div className="flex justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#242D47]">
               <button
                 type="button"
                 onClick={() => setAssigningRecipe(null)}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
               >
                 {saving ? 'Adding...' : 'Add to plan'}
               </button>
@@ -1698,16 +1698,16 @@ export const MealsView: React.FC<MealsViewProps> = ({
       {/* ADD / EDIT PREP TASK MODAL */}
       {editingPrep && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060D]/60 backdrop-blur-md p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSubmitPrep}
-            className="w-full max-w-lg rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-6 shadow-xl space-y-4"
+            className="w-full max-w-lg rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-6 shadow-xl space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 {isNewPrep ? 'Add prep task' : 'Edit prep task'}
               </h3>
               <button
@@ -1721,7 +1721,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Prep task title
               </label>
               <input
@@ -1731,13 +1731,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={editingPrep.title}
                 onChange={(e) => setEditingPrep({ ...editingPrep, title: e.target.value })}
                 placeholder="Sunday afternoon grain & veggie prep"
-                className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Day
                 </label>
                 <select
@@ -1745,7 +1745,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPrep({ ...editingPrep, scheduledDay: Number(e.target.value) })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
                 >
                   {DAY_LABELS.map((label, idx) => (
                     <option key={label} value={idx}>
@@ -1755,7 +1755,7 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Start time
                 </label>
                 <input
@@ -1764,11 +1764,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPrep({ ...editingPrep, scheduledTime: e.target.value })
                   }
-                  className="w-full min-h-[40px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Duration (m)
                 </label>
                 <input
@@ -1782,11 +1782,11 @@ export const MealsView: React.FC<MealsViewProps> = ({
                       durationMinutes: Number(e.target.value) || 30,
                     })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1">
                   Points
                 </label>
                 <input
@@ -1797,13 +1797,13 @@ export const MealsView: React.FC<MealsViewProps> = ({
                   onChange={(e) =>
                     setEditingPrep({ ...editingPrep, pointsReward: Number(e.target.value) || 0 })
                   }
-                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                 Notes (optional)
               </label>
               <input
@@ -1812,22 +1812,22 @@ export const MealsView: React.FC<MealsViewProps> = ({
                 value={editingPrep.notes}
                 onChange={(e) => setEditingPrep({ ...editingPrep, notes: e.target.value })}
                 placeholder="Cook quinoa, roast trays, portion containers"
-                className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                className="w-full min-h-[40px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#262D29]">
+            <div className="flex justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#242D47]">
               <button
                 type="button"
                 onClick={() => setEditingPrep(null)}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
               >
                 {saving ? 'Saving...' : isNewPrep ? 'Add task' : 'Save changes'}
               </button>

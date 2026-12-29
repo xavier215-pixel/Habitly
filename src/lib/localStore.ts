@@ -1,5 +1,8 @@
 import {
+  CalendarEventItem,
   CustomReward,
+  DailyHealthLog,
+  GradeGoal,
   GroceryItem,
   Habit,
   HabitLog,
@@ -7,9 +10,12 @@ import {
   MealPlanEntry,
   MealRecipe,
   PrepTask,
+  ReadingGoal,
   ReminderRule,
   RewardRedemption,
   Routine,
+  StudyBlock,
+  StudySessionLog,
   UserSettings,
   WorkoutLog,
   WorkoutRoutine,
@@ -34,10 +40,16 @@ export interface LocalWorkspaceData {
   mealPlans: MealPlanEntry[];
   prepTasks: PrepTask[];
   groceryItems: GroceryItem[];
+  events: CalendarEventItem[];
+  healthLogs: DailyHealthLog[];
+  studyBlocks: StudyBlock[];
+  studySessions: StudySessionLog[];
+  readingGoals: ReadingGoal[];
+  gradeGoals: GradeGoal[];
 }
 
 export function createDefaultSettings(): UserSettings {
-  let savedTheme: UserSettings['theme'] = 'system';
+  let savedTheme: UserSettings['theme'] = 'dark';
   try {
     const t = localStorage.getItem('habitly_theme');
     if (t === 'light' || t === 'dark' || t === 'system') savedTheme = t;
@@ -77,6 +89,12 @@ export function createEmptyWorkspace(): LocalWorkspaceData {
     mealPlans: [],
     prepTasks: [],
     groceryItems: [],
+    events: [],
+    healthLogs: [],
+    studyBlocks: [],
+    studySessions: [],
+    readingGoals: [],
+    gradeGoals: [],
   };
 }
 
@@ -102,6 +120,12 @@ export function loadLocalWorkspace(): LocalWorkspaceData {
       mealPlans: Array.isArray(parsed.mealPlans) ? parsed.mealPlans : [],
       prepTasks: Array.isArray(parsed.prepTasks) ? parsed.prepTasks : [],
       groceryItems: Array.isArray(parsed.groceryItems) ? parsed.groceryItems : [],
+      events: Array.isArray(parsed.events) ? parsed.events : [],
+      healthLogs: Array.isArray(parsed.healthLogs) ? parsed.healthLogs : [],
+      studyBlocks: Array.isArray(parsed.studyBlocks) ? parsed.studyBlocks : [],
+      studySessions: Array.isArray(parsed.studySessions) ? parsed.studySessions : [],
+      readingGoals: Array.isArray(parsed.readingGoals) ? parsed.readingGoals : [],
+      gradeGoals: Array.isArray(parsed.gradeGoals) ? parsed.gradeGoals : [],
     };
   } catch {
     return createEmptyWorkspace();
@@ -153,5 +177,11 @@ export function parseWorkspaceBackup(rawText: string): LocalWorkspaceData {
     mealPlans: Array.isArray(parsed.mealPlans) ? parsed.mealPlans : [],
     prepTasks: Array.isArray(parsed.prepTasks) ? parsed.prepTasks : [],
     groceryItems: Array.isArray(parsed.groceryItems) ? parsed.groceryItems : [],
+    events: Array.isArray(parsed.events) ? parsed.events : [],
+    healthLogs: Array.isArray(parsed.healthLogs) ? parsed.healthLogs : [],
+    studyBlocks: Array.isArray(parsed.studyBlocks) ? parsed.studyBlocks : [],
+    studySessions: Array.isArray(parsed.studySessions) ? parsed.studySessions : [],
+    readingGoals: Array.isArray(parsed.readingGoals) ? parsed.readingGoals : [],
+    gradeGoals: Array.isArray(parsed.gradeGoals) ? parsed.gradeGoals : [],
   };
 }

@@ -148,7 +148,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
   return (
     <div className="space-y-8">
       {/* Banner */}
-      <div className="relative rounded-2xl overflow-hidden border border-[#E4E7E4] dark:border-[#262D29] h-48 sm:h-56 bg-[#E8ECE9] dark:bg-[#161B19]">
+      <div className="relative rounded-2xl overflow-hidden border border-[#E4E7E4] dark:border-[#242D47] h-48 sm:h-56 bg-[#E8ECE9] dark:bg-[#121727]">
         {!coverFailed ? (
           <img
             src={WORKOUT_COVER}
@@ -158,7 +158,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#232E29] to-[#111614]" />
+          <div className="w-full h-full bg-gradient-to-br from-[#1B2236] to-[#121727]" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex flex-col justify-end p-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -183,19 +183,19 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
 
       {/* Active Workout Session */}
       {activeSession && (
-        <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#1F5E45] dark:border-[#3F9E78] p-6 space-y-5">
+        <div className="rounded-xl bg-white dark:bg-[#121727] border border-[#1F5E45] dark:border-[#9B6CFF] p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-[#1F5E45] dark:text-[#63C09A]">
+              <p className="text-xs font-medium text-[#1F5E45] dark:text-[#9B6CFF]">
                 Active session
               </p>
-              <h3 className="font-display text-xl font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-xl font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 {activeSession.title}
               </h3>
             </div>
             <div className="flex items-center gap-3">
               {restSecondsLeft > 0 && (
-                <div className="px-3 py-1.5 rounded-lg bg-[#ECF3F0] dark:bg-[#1A2B24] text-[#1F5E45] dark:text-[#63C09A] font-mono text-sm tabular-nums inline-flex items-center gap-2">
+                <div className="px-3 py-1.5 rounded-lg bg-[#ECF3F0] dark:bg-[#1E1736] text-[#1F5E45] dark:text-[#9B6CFF] font-mono text-sm tabular-nums inline-flex items-center gap-2">
                   <Timer className="w-4 h-4" />
                   Rest {restSecondsLeft}s
                 </div>
@@ -203,14 +203,14 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveSession(null)}
-                className="min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#5A625D] dark:text-[#9EA8A2]"
+                className="min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#5A625D] dark:text-[#9EA7C7]"
               >
                 Cancel
               </button>
             </div>
           </div>
 
-          <div className="divide-y divide-[#ECEFEC] dark:divide-[#232A27]">
+          <div className="divide-y divide-black/[0.06] dark:divide-white/[0.07]">
             {activeSession.exercises.map((ex, idx) => {
               const done = Boolean(checkedEx[idx]);
               return (
@@ -230,8 +230,8 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                     <span
                       className={`w-6 h-6 rounded-full flex items-center justify-center border-2 shrink-0 ${
                         done
-                          ? 'bg-[#1F5E45] dark:bg-[#3F9E78] border-[#1F5E45] dark:border-[#3F9E78] text-white dark:text-[#0B120F]'
-                          : 'border-[#C5CCC7] dark:border-[#3C4641]'
+                          ? 'bg-[#1F5E45] dark:bg-[#9B6CFF] border-[#1F5E45] dark:border-[#9B6CFF] text-white dark:text-[#090B14]'
+                          : 'border-[#C5CCC7] dark:border-[#3B4970]'
                       }`}
                     >
                       {done && <Check className="w-3.5 h-3.5" strokeWidth={2.5} />}
@@ -240,13 +240,13 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                       <p
                         className={`text-sm font-medium truncate ${
                           done
-                            ? 'line-through text-[#7B847E] dark:text-[#6E7872]'
-                            : 'text-[#141916] dark:text-[#EEF2EF]'
+                            ? 'line-through text-[#7B847E] dark:text-[#6D7799]'
+                            : 'text-[#141916] dark:text-[#F4F5FF]'
                         }`}
                       >
                         {ex.name}
                       </p>
-                      <p className="text-xs text-[#5A625D] dark:text-[#9EA8A2] font-mono tabular-nums">
+                      <p className="text-xs text-[#5A625D] dark:text-[#9EA7C7] font-mono tabular-nums">
                         {ex.sets} sets × {ex.reps} · {ex.restSeconds}s rest
                       </p>
                     </div>
@@ -255,7 +255,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setRestSecondsLeft(ex.restSeconds)}
-                      className="min-h-[36px] px-2.5 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#5A625D] dark:text-[#9EA8A2] hover:text-[#141916] dark:hover:text-[#EEF2EF] whitespace-nowrap"
+                      className="min-h-[36px] px-2.5 text-xs font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#5A625D] dark:text-[#9EA7C7] hover:text-[#141916] dark:hover:text-[#F4F5FF] whitespace-nowrap"
                     >
                       Rest timer
                     </button>
@@ -272,13 +272,13 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
               value={sessionNotes}
               onChange={(e) => setSessionNotes(e.target.value)}
               placeholder="Optional session notes (weights, energy, PRs)"
-              className="flex-1 min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+              className="flex-1 min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
             />
             <button
               type="button"
               onClick={finishSession}
               disabled={saving}
-              className="min-h-[42px] px-5 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F] hover:opacity-90 whitespace-nowrap"
+              className="min-h-[42px] px-5 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14] hover:opacity-90 whitespace-nowrap"
             >
               {saving ? 'Logging...' : `Complete (+${activeSession.pointsReward} pts)`}
             </button>
@@ -288,11 +288,11 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
 
       {/* Workouts Grid */}
       {workouts.length === 0 ? (
-        <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-10 text-center">
-          <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#EEF2EF]">
+        <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-10 text-center">
+          <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#F4F5FF]">
             Create your first workout routine
           </h3>
-          <p className="mt-2 text-sm text-[#5A625D] dark:text-[#9EA8A2] max-w-md mx-auto">
+          <p className="mt-2 text-sm text-[#5A625D] dark:text-[#9EA7C7] max-w-md mx-auto">
             Design strength, cardio, mobility, or HIIT sessions with exercise lists and sync them
             directly to Google Calendar.
           </p>
@@ -300,14 +300,14 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
             <button
               type="button"
               onClick={openNew}
-              className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+              className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
             >
               Create workout
             </button>
             <button
               type="button"
               onClick={onAddStarterWorkout}
-              className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+              className="min-h-[42px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
             >
               Add full-body template
             </button>
@@ -321,14 +321,14 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
             return (
               <div
                 key={w.id}
-                className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-6 flex flex-col gap-4"
+                className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-6 flex flex-col gap-4"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#EEF2EF] truncate">
+                    <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#F4F5FF] truncate">
                       {w.title}
                     </h3>
-                    <p className="mt-1 text-xs text-[#5A625D] dark:text-[#9EA8A2]">
+                    <p className="mt-1 text-xs text-[#5A625D] dark:text-[#9EA7C7]">
                       {focusLabel} ·{' '}
                       <span className="font-mono tabular-nums">{w.durationMinutes} min</span> ·{' '}
                       <span className="font-mono tabular-nums">{w.scheduledTime}</span> · +
@@ -341,7 +341,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                       onClick={() => onSyncWorkoutToGoogle(w)}
                       aria-label={`Sync ${w.title} to Google Calendar`}
                       title="Sync to Google Calendar"
-                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#ECEFEC] dark:hover:bg-[#232A27]"
+                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#ECEFEC] dark:hover:bg-[#1B2236]"
                     >
                       <CalendarPlus className="w-4 h-4" />
                     </button>
@@ -349,7 +349,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                       type="button"
                       onClick={() => openEdit(w)}
                       aria-label={`Edit ${w.title}`}
-                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#ECEFEC] dark:hover:bg-[#232A27]"
+                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#ECEFEC] dark:hover:bg-[#1B2236]"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -357,7 +357,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                       type="button"
                       onClick={() => setConfirmDelete(w)}
                       aria-label={`Delete ${w.title}`}
-                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA8A2] hover:bg-[#FEF2F2] dark:hover:bg-[#2A1515] hover:text-[#B91C1C]"
+                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[#5A625D] dark:text-[#9EA7C7] hover:bg-[#FEF2F2] dark:hover:bg-[#2A1515] hover:text-[#B91C1C]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -365,25 +365,25 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                 </div>
 
                 {w.description && (
-                  <p className="text-sm text-[#5A625D] dark:text-[#9EA8A2]">{w.description}</p>
+                  <p className="text-sm text-[#5A625D] dark:text-[#9EA7C7]">{w.description}</p>
                 )}
 
-                <div className="divide-y divide-[#ECEFEC] dark:divide-[#232A27] border-t border-[#ECEFEC] dark:border-[#232A27]">
+                <div className="divide-y divide-black/[0.06] dark:divide-white/[0.07] border-t border-black/[0.06] dark:border-white/[0.08]">
                   {w.exercises.map((ex, i) => (
                     <div
                       key={`${ex.name}-${i}`}
                       className="py-2 flex items-center justify-between gap-4 text-sm"
                     >
-                      <span className="text-[#141916] dark:text-[#EEF2EF] truncate">{ex.name}</span>
-                      <span className="font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA8A2] shrink-0">
+                      <span className="text-[#141916] dark:text-[#F4F5FF] truncate">{ex.name}</span>
+                      <span className="font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA7C7] shrink-0">
                         {ex.sets} × {ex.reps}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-auto pt-3 border-t border-[#ECEFEC] dark:border-[#232A27] flex items-center justify-between gap-3">
-                  <span className="text-xs text-[#5A625D] dark:text-[#9EA8A2] truncate">
+                <div className="mt-auto pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-3">
+                  <span className="text-xs text-[#5A625D] dark:text-[#9EA7C7] truncate">
                     {w.scheduledDays.length === 0
                       ? 'Flexible'
                       : w.scheduledDays.map((d) => DAY_LABELS[d]).join(', ')}
@@ -391,7 +391,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => startSession(w)}
-                    className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                    className="min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14] hover:opacity-90 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                   >
                     <Play className="w-3.5 h-3.5" />
                     Start session
@@ -406,13 +406,13 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
       {/* Recent logged sessions */}
       {recentLogs.length > 0 && (
         <div className="space-y-3">
-          <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#EEF2EF]">
+          <h3 className="font-display text-base font-semibold text-[#141916] dark:text-[#F4F5FF]">
             Recent workout sessions
           </h3>
-          <div className="rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] overflow-x-auto">
+          <div className="rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#E4E7E4] dark:border-[#262D29] text-left text-xs text-[#5A625D] dark:text-[#9EA8A2]">
+                <tr className="border-b border-[#E4E7E4] dark:border-[#242D47] text-left text-xs text-[#5A625D] dark:text-[#9EA7C7]">
                   <th className="px-4 py-3 font-medium">Workout</th>
                   <th className="px-4 py-3 font-medium">Date</th>
                   <th className="px-4 py-3 font-medium text-right">Exercises</th>
@@ -420,22 +420,22 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                   <th className="px-4 py-3 font-medium text-right">Points</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEFEC] dark:divide-[#232A27]">
+              <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.07]">
                 {recentLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#FAFBF9] dark:hover:bg-[#1A201D]">
-                    <td className="px-4 py-3 font-medium text-[#141916] dark:text-[#EEF2EF]">
+                  <tr key={log.id} className="hover:bg-[#FAFBF9] dark:hover:bg-[#1B2236]">
+                    <td className="px-4 py-3 font-medium text-[#141916] dark:text-[#F4F5FF]">
                       {log.workoutTitle}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA8A2]">
+                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-[#5A625D] dark:text-[#9EA7C7]">
                       {log.date}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-right text-[#5A625D] dark:text-[#9EA8A2]">
+                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-right text-[#5A625D] dark:text-[#9EA7C7]">
                       {log.completedExercises}/{log.totalExercises}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-right text-[#5A625D] dark:text-[#9EA8A2]">
+                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-right text-[#5A625D] dark:text-[#9EA7C7]">
                       {log.durationMinutes} min
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-right text-[#1F5E45] dark:text-[#63C09A]">
+                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-right text-[#1F5E45] dark:text-[#9B6CFF]">
                       +{log.pointsAwarded}
                     </td>
                   </tr>
@@ -449,23 +449,23 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
       {/* Modal */}
       {editing && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060D]/60 backdrop-blur-md p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white dark:bg-[#161B19] border border-[#E4E7E4] dark:border-[#262D29] p-6 shadow-xl space-y-5"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white/75 dark:bg-[#121727]/65 backdrop-blur-xl border border-white/75 dark:border-white/[0.10] shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-14px_rgba(3,5,14,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] p-6 shadow-xl space-y-5"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#EEF2EF]">
+              <h3 className="font-display text-lg font-semibold text-[#141916] dark:text-[#F4F5FF]">
                 {isNew ? 'Create workout routine' : 'Edit workout routine'}
               </h3>
               <button
                 type="button"
                 onClick={() => setEditing(null)}
                 aria-label="Close"
-                className="p-1.5 rounded-lg text-[#5A625D] dark:text-[#9EA8A2]"
+                className="p-1.5 rounded-lg text-[#5A625D] dark:text-[#9EA7C7]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -473,7 +473,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Workout title
                 </label>
                 <input
@@ -483,11 +483,11 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                   value={editing.title}
                   onChange={(e) => setEditing({ ...editing, title: e.target.value })}
                   placeholder="Upper Body Strength"
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Focus
                 </label>
                 <select
@@ -495,7 +495,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                   onChange={(e) =>
                     setEditing({ ...editing, focus: e.target.value as WorkoutFocus })
                   }
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm text-[#141916] dark:text-[#F4F5FF]"
                 >
                   {WORKOUT_FOCUSES.map((f) => (
                     <option key={f.value} value={f.value}>
@@ -508,18 +508,18 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Start time
                 </label>
                 <input
                   type="time"
                   value={editing.scheduledTime}
                   onChange={(e) => setEditing({ ...editing, scheduledTime: e.target.value })}
-                  className="w-full min-h-[42px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Duration (min)
                 </label>
                 <input
@@ -530,11 +530,11 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                   onChange={(e) =>
                     setEditing({ ...editing, durationMinutes: Number(e.target.value) || 45 })
                   }
-                  className="w-full min-h-[42px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-1.5">
+                <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-1.5">
                   Points reward
                 </label>
                 <input
@@ -545,13 +545,13 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                   onChange={(e) =>
                     setEditing({ ...editing, pointsReward: Number(e.target.value) || 40 })
                   }
-                  className="w-full min-h-[42px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-sm font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                  className="w-full min-h-[42px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-sm font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2] mb-2">
+              <label className="block text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7] mb-2">
                 Scheduled days
               </label>
               <div className="grid grid-cols-7 gap-1.5">
@@ -569,8 +569,8 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                       }}
                       className={`min-h-[38px] rounded-lg text-xs font-medium border ${
                         selected
-                          ? 'bg-[#1F5E45] dark:bg-[#3F9E78] border-[#1F5E45] dark:border-[#3F9E78] text-white dark:text-[#0B120F]'
-                          : 'border-[#D7DDD8] dark:border-[#323C37] text-[#5A625D] dark:text-[#9EA8A2]'
+                          ? 'bg-[#1F5E45] dark:bg-[#9B6CFF] border-[#1F5E45] dark:border-[#9B6CFF] text-white dark:text-[#090B14]'
+                          : 'border-[#D7DDD8] dark:border-[#2F3B5C] text-[#5A625D] dark:text-[#9EA7C7]'
                       }`}
                     >
                       {label}
@@ -582,7 +582,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-[#5A625D] dark:text-[#9EA8A2]">
+                <label className="text-xs font-medium text-[#5A625D] dark:text-[#9EA7C7]">
                   Exercises ({editing.exercises.length}/{LIMITS.maxExercises})
                 </label>
                 <button
@@ -591,7 +591,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                     if (editing.exercises.length >= LIMITS.maxExercises) return;
                     setEditing({ ...editing, exercises: [...editing.exercises, emptyExercise()] });
                   }}
-                  className="text-xs font-medium text-[#1F5E45] dark:text-[#63C09A] hover:underline"
+                  className="text-xs font-medium text-[#1F5E45] dark:text-[#9B6CFF] hover:underline"
                 >
                   + Add exercise
                 </button>
@@ -612,7 +612,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                         next[idx] = { ...ex, name: e.target.value };
                         setEditing({ ...editing, exercises: next });
                       }}
-                      className="col-span-5 min-h-[38px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-xs text-[#141916] dark:text-[#EEF2EF]"
+                      className="col-span-5 min-h-[38px] px-2.5 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-xs text-[#141916] dark:text-[#F4F5FF]"
                     />
                     <input
                       type="number"
@@ -625,7 +625,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                         next[idx] = { ...ex, sets: Number(e.target.value) || 3 };
                         setEditing({ ...editing, exercises: next });
                       }}
-                      className="col-span-2 min-h-[38px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-xs font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                      className="col-span-2 min-h-[38px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-xs font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                     />
                     <input
                       type="text"
@@ -637,7 +637,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                         next[idx] = { ...ex, reps: e.target.value };
                         setEditing({ ...editing, exercises: next });
                       }}
-                      className="col-span-2 min-h-[38px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-xs font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                      className="col-span-2 min-h-[38px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-xs font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                     />
                     <input
                       type="number"
@@ -650,7 +650,7 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
                         next[idx] = { ...ex, restSeconds: Number(e.target.value) || 0 };
                         setEditing({ ...editing, exercises: next });
                       }}
-                      className="col-span-2 min-h-[38px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#0E1110] border border-[#D7DDD8] dark:border-[#323C37] text-xs font-mono tabular-nums text-[#141916] dark:text-[#EEF2EF]"
+                      className="col-span-2 min-h-[38px] px-2 rounded-lg bg-[#F7F8F7] dark:bg-[#090B14] border border-[#D7DDD8] dark:border-[#2F3B5C] text-xs font-mono tabular-nums text-[#141916] dark:text-[#F4F5FF]"
                     />
                     <button
                       type="button"
@@ -670,18 +670,18 @@ export const WorkoutsView: React.FC<WorkoutsViewProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#262D29]">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#E4E7E4] dark:border-[#242D47]">
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#323C37] text-[#141916] dark:text-[#EEF2EF]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg border border-[#D7DDD8] dark:border-[#2F3B5C] text-[#141916] dark:text-[#F4F5FF]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#3F9E78] text-white dark:text-[#0B120F]"
+                className="min-h-[40px] px-4 py-2 text-sm font-medium rounded-lg bg-[#1F5E45] dark:bg-[#9B6CFF] text-white dark:text-[#090B14]"
               >
                 {saving ? 'Saving...' : isNew ? 'Create workout' : 'Save changes'}
               </button>

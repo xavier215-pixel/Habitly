@@ -13,32 +13,44 @@ import {
 } from './lib/localStore';
 import {
   clearImportedAppleEvents,
+  createDefaultHealthLog,
+  deleteCalendarEvent,
+  deleteGradeGoal,
   deleteGroceryItem,
   deleteHabit,
   deleteMealPlanEntry,
   deleteMealRecipe,
   deletePrepTask,
+  deleteReadingGoal,
   deleteReminder,
   deleteReward,
   deleteRoutine,
+  deleteStudyBlock,
   deleteWorkout,
+  logStudySession,
   logWorkoutSession,
   makeId,
   redeemRewardAtomic,
   replaceGroceryItems,
+  saveCalendarEvent,
+  saveDailyHealthLog,
+  saveGradeGoal,
   saveGroceryItem,
   saveHabit,
   saveImportedAppleEvents,
   saveMealPlanEntry,
   saveMealRecipe,
   savePrepTask,
+  saveReadingGoal,
   saveReminder,
   saveReward,
   saveRoutine,
+  saveStudyBlock,
   saveWorkout,
   toggleHabitCompletion,
   toggleMealPrepped,
   togglePrepTaskCompleted,
+  toggleStudyBlockCompleted,
   updateUserSettings,
 } from './lib/dataService';
 import {
@@ -51,14 +63,19 @@ import {
 import {
   downloadIcsFile,
   generateAppleCalendarIcs,
+  generateAppleRemindersIcs,
   parseAppleIcsFile,
+  parseAppleRemindersIcsFile,
 } from './lib/icsCalendar';
 import { computeOverallStreak, dateKey } from './lib/streaks';
 import { currentHHMM, sendBrowserNotification } from './lib/notifications';
 import {
+  CalendarEventItem,
   CustomReward,
+  DailyHealthLog,
   GoogleCalendarEvent,
   GoogleCalendarListItem,
+  GradeGoal,
   GroceryItem,
   Habit,
   HabitLog,
@@ -67,9 +84,12 @@ import {
   MealRecipe,
   NavTab,
   PrepTask,
+  ReadingGoal,
   ReminderRule,
   RewardRedemption,
   Routine,
+  StudyBlock,
+  StudySessionLog,
   ThemeMode,
   UserSettings,
   WorkoutLog,
@@ -78,10 +98,13 @@ import {
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './components/AppShell';
 import { TodayView } from './components/TodayView';
+import { AssistantView } from './components/AssistantView';
 import { CalendarView } from './components/CalendarView';
+import { StudyView } from './components/StudyView';
 import { RoutinesView } from './components/RoutinesView';
 import { WorkoutsView } from './components/WorkoutsView';
 import { MealsView } from './components/MealsView';
+import { HealthView } from './components/HealthView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { RewardsView } from './components/RewardsView';
 import { RemindersView } from './components/RemindersView';
@@ -133,6 +156,12 @@ function HabitlyApp() {
   const [mealPlans, setMealPlans] = useState<MealPlanEntry[]>(initialData.mealPlans);
   const [prepTasks, setPrepTasks] = useState<PrepTask[]>(initialData.prepTasks);
   const [groceryItems, setGroceryItems] = useState<GroceryItem[]>(initialData.groceryItems);
+  const [events, setEvents] = useState<CalendarEventItem[]>(initialData.events);
+  const [healthLogs, setHealthLogs] = useState<DailyHealthLog[]>(initialData.healthLogs);
+  const [studyBlocks, setStudyBlocks] = useState<StudyBlock[]>(initialData.studyBlocks);
+  const [studySessions, setStudySessions] = useState<StudySessionLog[]>(initialData.studySessions);
+  const [readingGoals, setReadingGoals] = useState<ReadingGoal[]>(initialData.readingGoals);
+  const [gradeGoals, setGradeGoals] = useState<GradeGoal[]>(initialData.gradeGoals);
 
   const [googleCalendars, setGoogleCalendars] = useState<GoogleCalendarListItem[]>([]);
   const [googleEvents, setGoogleEvents] = useState<GoogleCalendarEvent[]>([]);
@@ -310,6 +339,12 @@ function HabitlyApp() {
       setMealPlans(restored.mealPlans);
       setPrepTasks(restored.prepTasks);
       setGroceryItems(restored.groceryItems);
+      setEvents(restored.events);
+      setHealthLogs(restored.healthLogs);
+      setStudyBlocks(restored.studyBlocks);
+      setStudySessions(restored.studySessions);
+      setReadingGoals(restored.readingGoals);
+      setGradeGoals(restored.gradeGoals);
       setTheme(restored.settings.theme);
       showToast('Backup restored', `Loaded ${restored.habits.length} habits and your full history.`);
     } catch {
@@ -791,23 +826,315 @@ function HabitlyApp() {
     showToast('Starter meal week loaded', 'Added 4 recipes, 4 days of meals, 2 prep tasks, and your grocery list.');
   };
 
-  // Apple Calendar .ics export & import
+  const handleSaveEvent = async (ev: CalendarEventItem) => {
+    const saved = await saveCalendarEvent(ev);
+    setEvents((prev) => {
+      const idx = prev.findIndex((item) => item.id === saved.id);
+      return idx >= 0 ? prev.map((item) => (item.id === saved.id ? saved : item)) : [...prev, saved];
+    });
+    const label = saved.category === 'home' ? 'Home' : 'School';
+    showToast('Event saved', `"${saved.title}" (${label}) scheduled for ${saved.date}.`);
+  };
+
+  const handleDeleteEvent = async (eventId: string) => {
+    await deleteCalendarEvent(eventId);
+    setEvents((prev) => prev.filter((item) => item.id !== eventId));
+    showToast('Event deleted', 'Removed from your calendar.');
+  };
+
+  const handleSaveHealthLog = async (log: DailyHealthLog, notifyMessage?: string) => {
+    const saved = await saveDailyHealthLog(log);
+    setHealthLogs((prev) => {
+      const idx = prev.findIndex((item) => item.date === saved.date);
+      return idx >= 0
+        ? prev.map((item) => (item.date === saved.date ? saved : item))
+        : [...prev, saved];
+    });
+    if (notifyMessage) {
+      showToast('Health updated', notifyMessage);
+    }
+  };
+
+  const handleQuickAddWater = async (dateStr: string, amountMl: number) => {
+    const existing = healthLogs.find((h) => h.date === dateStr) ?? createDefaultHealthLog(dateStr);
+    await handleSaveHealthLog(
+      { ...existing, waterMl: Math.min(20000, existing.waterMl + amountMl) },
+      `Added ${amountMl} ml of water.`
+    );
+  };
+
+  const handleUpdateProfile = async (patch: { displayName?: string; profileAvatarDataUrl?: string }) => {
+    const updated = await updateUserSettings(LOCAL_USER_ID, settings, patch);
+    setSettings(updated);
+    showToast('Profile saved', 'Your greeting and avatar are updated.');
+  };
+
+  // AI Coach one-click importers & workspace context
+  const handleImportAiMealPlan = async (payload: {
+    recipes: MealRecipe[];
+    entries: MealPlanEntry[];
+    prepTasks: PrepTask[];
+  }) => {
+    for (const r of payload.recipes) {
+      await handleSaveMealRecipe(r);
+    }
+    for (const e of payload.entries) {
+      await handleSaveMealPlanEntry(e);
+    }
+    for (const t of payload.prepTasks) {
+      const saved = await savePrepTask(t);
+      setPrepTasks((prev) => [...prev, saved]);
+    }
+    showToast(
+      'AI meal plan saved',
+      `Added ${payload.entries.length} meals and ${payload.prepTasks.length} prep tasks to Meals.`
+    );
+  };
+
+  const handleImportAiRoutinePlan = async (payload: { routine: Routine; habits: Habit[] }) => {
+    for (const h of payload.habits) {
+      await handleSaveHabit(h);
+    }
+    await handleSaveRoutine(payload.routine);
+    showToast(
+      'AI routine saved',
+      `Created "${payload.routine.title}" with ${payload.habits.length} habits.`
+    );
+  };
+
+  const handleApplyWaterGoal = async (waterMl: number) => {
+    const todayStr = dateKey(new Date());
+    const existing = healthLogs.find((h) => h.date === todayStr) ?? createDefaultHealthLog(todayStr);
+    const clamped = Math.max(500, Math.min(8000, waterMl));
+    await handleSaveHealthLog(
+      { ...existing, waterGoalMl: clamped },
+      `Daily water goal set to ${(clamped / 1000).toFixed(1)} L.`
+    );
+  };
+
+  const assistantContext = useMemo(() => {
+    const todayStr = dateKey(new Date());
+    const todayHealth = healthLogs.find((h) => h.date === todayStr);
+    const activeHabitTitles = habits
+      .filter((h) => !h.archived)
+      .slice(0, 12)
+      .map((h) => h.title);
+    const upcomingEvents = events
+      .filter((e) => e.date >= todayStr)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 6)
+      .map((e) => `${e.date} [${e.category}] ${e.title}`);
+    return [
+      `Date: ${todayStr}`,
+      `Streak: ${overallStreak.currentPerfectStreak} days, Points: ${settings.pointsBalance}`,
+      `Active habits (${activeHabitTitles.length}): ${activeHabitTitles.join(', ') || 'none yet'}`,
+      `Routines count: ${routines.length}, Workouts count: ${workouts.length}`,
+      `Study blocks: ${studyBlocks.length}, Reading goals: ${readingGoals.length}, Grade goals: ${gradeGoals.map((g) => `${g.subject} (${g.currentGrade}% -> ${g.targetGrade}%)`).join(', ') || 'none'}`,
+      `Health today: ${todayHealth ? `sleep ${todayHealth.sleepHours}h, water ${todayHealth.waterMl}/${todayHealth.waterGoalMl}ml, steps ${todayHealth.steps}, active ${todayHealth.activeMinutes}m, mood ${todayHealth.mood}/5` : 'not logged yet'}`,
+      `Planned meals total: ${mealPlans.length}`,
+      `Upcoming events: ${upcomingEvents.join('; ') || 'none'}`,
+    ].join('\n');
+  }, [
+    events,
+    gradeGoals,
+    habits,
+    healthLogs,
+    mealPlans.length,
+    overallStreak.currentPerfectStreak,
+    readingGoals.length,
+    routines.length,
+    settings.pointsBalance,
+    studyBlocks.length,
+    workouts.length,
+  ]);
+
+  // Study timer, routines, reading & grade goals handlers
+  const handleSaveStudyBlock = async (block: StudyBlock) => {
+    const saved = await saveStudyBlock(block);
+    setStudyBlocks((prev) => {
+      const idx = prev.findIndex((b) => b.id === saved.id);
+      return idx >= 0 ? prev.map((b) => (b.id === saved.id ? saved : b)) : [...prev, saved];
+    });
+    showToast('Study block saved', `"${saved.title}" is updated.`);
+  };
+
+  const handleDeleteStudyBlock = async (blockId: string) => {
+    await deleteStudyBlock(blockId);
+    setStudyBlocks((prev) => prev.filter((b) => b.id !== blockId));
+  };
+
+  const handleToggleStudyBlock = async (block: StudyBlock, dateStr: string, completed: boolean) => {
+    const res = await toggleStudyBlockCompleted(block, dateStr, completed, settings);
+    setStudyBlocks((prev) => prev.map((b) => (b.id === res.block.id ? res.block : b)));
+    setSettings(res.settings);
+    if (completed && block.pointsReward > 0) {
+      showToast('Study block done', `+${block.pointsReward} points earned.`);
+    }
+  };
+
+  const handleLogStudySession = async (session: StudySessionLog) => {
+    const res = await logStudySession(session, settings);
+    setStudySessions((prev) => [res.session, ...prev]);
+    setSettings(res.settings);
+  };
+
+  const handleSaveReadingGoal = async (goal: ReadingGoal) => {
+    const saved = await saveReadingGoal(goal);
+    setReadingGoals((prev) => {
+      const idx = prev.findIndex((g) => g.id === saved.id);
+      return idx >= 0 ? prev.map((g) => (g.id === saved.id ? saved : g)) : [...prev, saved];
+    });
+  };
+
+  const handleDeleteReadingGoal = async (goalId: string) => {
+    await deleteReadingGoal(goalId);
+    setReadingGoals((prev) => prev.filter((g) => g.id !== goalId));
+  };
+
+  const handleSaveGradeGoal = async (goal: GradeGoal) => {
+    const saved = await saveGradeGoal(goal);
+    setGradeGoals((prev) => {
+      const idx = prev.findIndex((g) => g.id === saved.id);
+      return idx >= 0 ? prev.map((g) => (g.id === saved.id ? saved : g)) : [...prev, saved];
+    });
+  };
+
+  const handleDeleteGradeGoal = async (goalId: string) => {
+    await deleteGradeGoal(goalId);
+    setGradeGoals((prev) => prev.filter((g) => g.id !== goalId));
+  };
+
+  const handleLoadStarterStudy = async () => {
+    const blocks: StudyBlock[] = [
+      {
+        id: makeId('sblock'),
+        ownerId: LOCAL_USER_ID,
+        title: 'Review class notes & flashcards',
+        subject: 'General',
+        startTime: '16:00',
+        durationMinutes: 25,
+        daysOfWeek: [1, 2, 3, 4, 5],
+        completedDates: [],
+        pointsReward: 20,
+        notes: 'Active recall on today’s lessons.',
+      },
+      {
+        id: makeId('sblock'),
+        ownerId: LOCAL_USER_ID,
+        title: 'Focused problem solving',
+        subject: 'Math',
+        startTime: '16:40',
+        durationMinutes: 40,
+        daysOfWeek: [1, 2, 3, 4],
+        completedDates: [],
+        pointsReward: 30,
+        notes: 'Work through practice questions without notes.',
+      },
+    ];
+    for (const b of blocks) await handleSaveStudyBlock(b);
+    await handleSaveReadingGoal({
+      id: makeId('book'),
+      ownerId: LOCAL_USER_ID,
+      title: 'Atomic Habits',
+      author: 'James Clear',
+      currentPage: 20,
+      targetPages: 320,
+      dueDate: '',
+      notes: 'Read 15 pages before bed.',
+    });
+    await handleSaveGradeGoal({
+      id: makeId('grade'),
+      ownerId: LOCAL_USER_ID,
+      subject: 'Mathematics',
+      currentGrade: 82,
+      targetGrade: 90,
+      examDate: '',
+      notes: 'Focus on practice tests each week.',
+    });
+    showToast('Starter study setup loaded', 'Added 2 daily blocks, 1 reading goal, and 1 grade goal.');
+  };
+
+  // Apple Calendar & Reminders .ics export & import
   const handleExportAppleIcs = () => {
-    const ics = generateAppleCalendarIcs({ habits, routines, workouts, prepTasks });
+    const ics = generateAppleCalendarIcs({
+      habits,
+      routines,
+      workouts,
+      prepTasks,
+      events,
+      studyBlocks,
+    });
     downloadIcsFile(ics, 'habitly-schedule.ics');
-    showToast('Apple Calendar file ready', 'Open habitly-schedule.ics to add events to Apple Calendar.');
+    showToast(
+      'Apple Calendar file ready',
+      'Open habitly-schedule.ics on Mac or iPhone to add your schedule to Apple Calendar.'
+    );
   };
 
   const handleImportAppleIcs = async (file: File) => {
     const text = await file.text();
-    const parsed = parseAppleIcsFile(text, LOCAL_USER_ID);
-    if (parsed.length === 0) {
-      showToast('No events found', 'That .ics file did not contain valid calendar events.');
+    const parsedEvents = parseAppleIcsFile(text, LOCAL_USER_ID);
+    const parsedTodos = parseAppleRemindersIcsFile(text, LOCAL_USER_ID);
+    if (parsedEvents.length === 0 && parsedTodos.length === 0) {
+      showToast('Nothing found', 'That .ics file did not contain valid calendar events or reminders.');
       return;
     }
-    const saved = await saveImportedAppleEvents(LOCAL_USER_ID, parsed);
-    setAppleEvents((prev) => [...prev, ...saved]);
-    showToast('Apple Calendar imported', `Added ${saved.length} events to your built-in calendar.`);
+    const parts: string[] = [];
+    if (parsedEvents.length > 0) {
+      const saved = await saveImportedAppleEvents(LOCAL_USER_ID, parsedEvents);
+      setAppleEvents((prev) => [...prev, ...saved]);
+      parts.push(`${saved.length} event${saved.length === 1 ? '' : 's'}`);
+    }
+    if (parsedTodos.length > 0) {
+      const created: ReminderRule[] = [];
+      for (const item of parsedTodos) {
+        const rule: ReminderRule = { ...item, id: makeId('rem') };
+        const savedRule = await saveReminder(LOCAL_USER_ID, rule);
+        created.push(savedRule);
+      }
+      setReminders((prev) => [...prev, ...created]);
+      parts.push(`${created.length} reminder${created.length === 1 ? '' : 's'}`);
+    }
+    showToast('Apple .ics imported', `Added ${parts.join(' and ')} to Habitly.`);
+  };
+
+  const handleExportAppleRemindersIcs = () => {
+    const ics = generateAppleRemindersIcs({
+      reminders,
+      habits,
+      routines,
+      workouts,
+      studyBlocks,
+      events,
+    });
+    downloadIcsFile(ics, 'habitly-reminders.ics');
+    showToast(
+      'Apple Reminders file ready',
+      'Open habitly-reminders.ics in Reminders on Mac or share it to Reminders on iPhone.'
+    );
+  };
+
+  const handleImportAppleRemindersIcs = async (file: File) => {
+    const text = await file.text();
+    const parsedTodos = parseAppleRemindersIcsFile(text, LOCAL_USER_ID);
+    if (parsedTodos.length === 0) {
+      showToast(
+        'No reminders found',
+        'That .ics file did not contain Apple Reminders (VTODO) items.'
+      );
+      return;
+    }
+    const created: ReminderRule[] = [];
+    for (const item of parsedTodos) {
+      const rule: ReminderRule = { ...item, id: makeId('rem') };
+      const savedRule = await saveReminder(LOCAL_USER_ID, rule);
+      created.push(savedRule);
+    }
+    setReminders((prev) => [...prev, ...created]);
+    showToast(
+      'Apple Reminders imported',
+      `Added ${created.length} reminder${created.length === 1 ? '' : 's'} to Habitly.`
+    );
   };
 
   const handleClearAppleEvents = async () => {
@@ -999,28 +1326,72 @@ function HabitlyApp() {
       {activeTab === 'today' && (
         <TodayView
           userId={LOCAL_USER_ID}
+          displayName={settings.displayName}
+          profileAvatarDataUrl={settings.profileAvatarDataUrl}
           habits={habits}
           habitLogs={habitLogs}
           routines={routines}
           workouts={workouts}
           workoutLogs={workoutLogs}
           mealPlans={mealPlans}
+          calendarEvents={events}
+          healthLogs={healthLogs}
+          reminders={reminders}
+          studyBlocks={studyBlocks}
+          studySessions={studySessions}
+          readingGoals={readingGoals}
+          gradeGoals={gradeGoals}
           pointsBalance={settings.pointsBalance}
           currentStreak={overallStreak.currentPerfectStreak}
           onToggleHabit={handleToggleHabit}
           onSaveHabit={handleSaveHabit}
           onDeleteHabit={handleDeleteHabit}
           onAddStarterHabits={handleAddStarterHabits}
+          onQuickAddWater={handleQuickAddWater}
+          onUpdateProfile={handleUpdateProfile}
           onNavigateTab={setActiveTab}
+        />
+      )}
+
+      {activeTab === 'assistant' && (
+        <AssistantView
+          userId={LOCAL_USER_ID}
+          workspaceContext={assistantContext}
+          onImportMealPlan={handleImportAiMealPlan}
+          onImportRoutinePlan={handleImportAiRoutinePlan}
+          onApplyWaterGoal={handleApplyWaterGoal}
+          onNavigateTab={setActiveTab}
+        />
+      )}
+
+      {activeTab === 'study' && (
+        <StudyView
+          userId={LOCAL_USER_ID}
+          studyBlocks={studyBlocks}
+          studySessions={studySessions}
+          readingGoals={readingGoals}
+          gradeGoals={gradeGoals}
+          onSaveStudyBlock={handleSaveStudyBlock}
+          onDeleteStudyBlock={handleDeleteStudyBlock}
+          onToggleStudyBlock={handleToggleStudyBlock}
+          onLogStudySession={handleLogStudySession}
+          onSaveReadingGoal={handleSaveReadingGoal}
+          onDeleteReadingGoal={handleDeleteReadingGoal}
+          onSaveGradeGoal={handleSaveGradeGoal}
+          onDeleteGradeGoal={handleDeleteGradeGoal}
+          onLoadStarterStudy={handleLoadStarterStudy}
+          onNotify={showToast}
         />
       )}
 
       {activeTab === 'calendar' && (
         <CalendarView
+          userId={LOCAL_USER_ID}
           habits={habits}
           habitLogs={habitLogs}
           routines={routines}
           workouts={workouts}
+          events={events}
           googleToken={googleToken}
           googleCalendars={googleCalendars}
           selectedGoogleCalendarId={settings.selectedGoogleCalendarId || 'primary'}
@@ -1028,6 +1399,8 @@ function HabitlyApp() {
           googleLoading={googleLoading}
           googleError={googleError}
           appleEvents={appleEvents}
+          onSaveEvent={handleSaveEvent}
+          onDeleteEvent={handleDeleteEvent}
           onReconnectGoogle={handleConnectGoogle}
           onSelectGoogleCalendar={handleSelectGoogleCalendar}
           onRefreshGoogleEvents={(month) => {
@@ -1100,6 +1473,15 @@ function HabitlyApp() {
         />
       )}
 
+      {activeTab === 'health' && (
+        <HealthView
+          healthLogs={healthLogs}
+          workoutLogs={workoutLogs}
+          resolvedDark={resolvedDark}
+          onSaveHealthLog={handleSaveHealthLog}
+        />
+      )}
+
       {activeTab === 'analytics' && (
         <AnalyticsView
           habits={habits}
@@ -1134,9 +1516,13 @@ function HabitlyApp() {
           habits={habits}
           routines={routines}
           workouts={workouts}
+          studyBlocks={studyBlocks}
           onUpdateNotificationSettings={handleUpdateNotificationSettings}
           onSaveReminder={handleSaveReminder}
           onDeleteReminder={handleDeleteReminder}
+          onExportAppleRemindersIcs={handleExportAppleRemindersIcs}
+          onImportAppleRemindersIcs={handleImportAppleRemindersIcs}
+          onExportAppleCalendarIcs={handleExportAppleIcs}
           onTriggerTestToast={showToast}
         />
       )}

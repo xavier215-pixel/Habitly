@@ -1,6 +1,9 @@
 import {
+  CalendarEventItem,
   CustomReward,
+  DailyHealthLog,
   ExerciseItem,
+  GradeGoal,
   GroceryItem,
   Habit,
   HabitLog,
@@ -8,10 +11,14 @@ import {
   LIMITS,
   MealPlanEntry,
   MealRecipe,
+  MoodRating,
   PrepTask,
+  ReadingGoal,
   ReminderRule,
   RewardRedemption,
   Routine,
+  StudyBlock,
+  StudySessionLog,
   UserSettings,
   WorkoutLog,
   WorkoutRoutine,
@@ -84,6 +91,7 @@ export async function updateUserSettings(
     googleSyncEnabled: patch.googleSyncEnabled ?? current.googleSyncEnabled,
     appleCalendarLabel: (patch.appleCalendarLabel ?? current.appleCalendarLabel).slice(0, 120),
     weekStartsOn: (patch.weekStartsOn ?? current.weekStartsOn) === 1 ? 1 : 0,
+    profileAvatarDataUrl: patch.profileAvatarDataUrl ?? current.profileAvatarDataUrl,
   };
   updateStore((data) => ({ ...data, settings: next }));
   return next;
@@ -594,5 +602,265 @@ export async function deleteGroceryItem(itemId: string): Promise<void> {
   updateStore((data) => ({
     ...data,
     groceryItems: data.groceryItems.filter((g) => g.id !== itemId),
+  }));
+}
+
+// FUTURE EVENTS (SCHOOL / HOME)
+export async function saveCalendarEvent(event: CalendarEventItem): Promise<CalendarEventItem> {
+  const cleanDate = /^\d{4}-\d{2}-\d{2}$/.test(event.date)
+    ? event.date
+    : new Date().toISOString().slice(0, 10);
+  const clean: CalendarEventItem = {
+    ...event,
+    ownerId: LOCAL_USER_ID,
+    title: event.title.trim().slice(0, LIMITS.titleMax) || 'Event',
+    date: cleanDate,
+    time: event.allDay ? '' : cleanHHMM(event.time, '09:00'),
+    endTime: event.allDay ? '' : cleanOptionalHHMM(event.endTime),
+    allDay: Boolean(event.allDay),
+    category: event.category === 'home' ? 'home' : 'school',
+    notes: event.notes.trim().slice(0, LIMITS.descMax),
+  };
+  updateStore((data) => {
+    const idx = data.events.findIndex((e) => e.id === clean.id);
+    const events =
+      idx >= 0
+        ? data.events.map((e) => (e.id === clean.id ? clean : e))
+        : [...data.events, clean];
+    return { ...data, events };
+  });
+  return clean;
+}
+
+export async function deleteCalendarEvent(eventId: string): Promise<void> {
+  updateStore((data) => ({
+    ...data,
+    events: data.events.filter((e) => e.id !== eventId),
+  }));
+}
+
+// DAILY HEALTH & WELLNESS LOGS
+function clampRating(val: number, fallback: MoodRating = 3): MoodRating {
+  const n = Math.round(Number(val));
+  if (n >= 1 && n <= 5) return n as MoodRating;
+  return fallback;
+}
+
+export function createDefaultHealthLog(date: string): DailyHealthLog {
+  return {
+    date,
+    ownerId: LOCAL_USER_ID,
+    sleepHours: 0,
+    sleepQuality: 3,
+    bedTime: '22:30',
+    wakeTime: '06:30',
+    waterMl: 0,
+    waterGoalMl: 2500,
+    steps: 0,
+    stepsGoal: 8000,
+    activeMinutes: 0,
+    activeMinutesGoal: 45,
+    movementNotes: '',
+    energy: 3,
+    mood: 3,
+    stress: 2,
+    checkInDone: false,
+    checkInNotes: '',
+    updatedAt: '',
+  };
+}
+
+export async function saveDailyHealthLog(log: DailyHealthLog): Promise<DailyHealthLog> {
+  const cleanDate = /^\d{4}-\d{2}-\d{2}$/.test(log.date)
+    ? log.date
+    : new Date().toISOString().slice(0, 10);
+  const sleepRaw = Number(log.sleepHours);
+  const sleepHours = Number.isFinite(sleepRaw)
+    ? Math.max(0, Math.min(24, Math.round(sleepRaw * 10) / 10))
+    : 0;
+  const clean: DailyHealthLog = {
+    date: cleanDate,
+    ownerId: LOCAL_USER_ID,
+    sleepHours,
+    sleepQuality: clampRating(log.sleepQuality, 3),
+    bedTime: cleanOptionalHHMM(log.bedTime) || '22:30',
+    wakeTime: cleanOptionalHHMM(log.wakeTime) || '06:30',
+    waterMl: clamp(log.waterMl, 0, 20000),
+    waterGoalMl: clamp(log.waterGoalMl || 2500, 500, 10000),
+    steps: clamp(log.steps, 0, 200000),
+    stepsGoal: clamp(log.stepsGoal || 8000, 1000, 50000),
+    activeMinutes: clamp(log.activeMinutes, 0, 1440),
+    activeMinutesGoal: clamp(log.activeMinutesGoal || 45, 10, 480),
+    movementNotes: (log.movementNotes || '').trim().slice(0, LIMITS.descMax),
+    energy: clampRating(log.energy, 3),
+    mood: clampRating(log.mood, 3),
+    stress: clampRating(log.stress, 2),
+    checkInDone: Boolean(log.checkInDone),
+    checkInNotes: (log.checkInNotes || '').trim().slice(0, LIMITS.notesMax),
+    updatedAt: new Date().toISOString().slice(0, 40),
+  };
+  updateStore((data) => {
+    const idx = data.healthLogs.findIndex((h) => h.date === clean.date);
+    const healthLogs =
+      idx >= 0
+        ? data.healthLogs.map((h) => (h.date === clean.date ? clean : h))
+        : [...data.healthLogs, clean];
+    return { ...data, healthLogs };
+  });
+  return clean;
+}
+
+// STUDY ROUTINES, FOCUS SESSIONS, READING & GRADE GOALS
+export async function saveStudyBlock(block: StudyBlock): Promise<StudyBlock> {
+  const clean: StudyBlock = {
+    ...block,
+    ownerId: LOCAL_USER_ID,
+    title: block.title.trim().slice(0, LIMITS.titleMax) || 'Study block',
+    subject: block.subject.trim().slice(0, 60) || 'General',
+    startTime: cleanHHMM(block.startTime, '16:00'),
+    durationMinutes: clamp(block.durationMinutes, 5, 360),
+    daysOfWeek: cleanDays(block.daysOfWeek),
+    completedDates: Array.isArray(block.completedDates) ? block.completedDates : [],
+    pointsReward: clamp(block.pointsReward, 0, 500),
+    notes: block.notes.trim().slice(0, LIMITS.descMax),
+  };
+  updateStore((data) => {
+    const idx = data.studyBlocks.findIndex((b) => b.id === clean.id);
+    const studyBlocks =
+      idx >= 0
+        ? data.studyBlocks.map((b) => (b.id === clean.id ? clean : b))
+        : [...data.studyBlocks, clean];
+    return { ...data, studyBlocks };
+  });
+  return clean;
+}
+
+export async function deleteStudyBlock(blockId: string): Promise<void> {
+  updateStore((data) => ({
+    ...data,
+    studyBlocks: data.studyBlocks.filter((b) => b.id !== blockId),
+  }));
+}
+
+export async function toggleStudyBlockCompleted(
+  block: StudyBlock,
+  dateStr: string,
+  completed: boolean,
+  currentSettings: UserSettings
+): Promise<{ block: StudyBlock; settings: UserSettings }> {
+  const set = new Set(block.completedDates);
+  const wasDone = set.has(dateStr);
+  if (completed) set.add(dateStr);
+  else set.delete(dateStr);
+  const updatedBlock: StudyBlock = { ...block, completedDates: [...set].sort() };
+  const delta = completed === wasDone ? 0 : completed ? block.pointsReward : -block.pointsReward;
+  let resultingSettings = currentSettings;
+
+  updateStore((data) => {
+    const newBalance = clamp(data.settings.pointsBalance + delta, 0, 10000000);
+    const newTotal = clamp(
+      data.settings.totalPointsEarned + (delta > 0 ? delta : 0),
+      0,
+      10000000
+    );
+    resultingSettings = {
+      ...data.settings,
+      pointsBalance: newBalance,
+      totalPointsEarned: newTotal,
+    };
+    return {
+      ...data,
+      studyBlocks: data.studyBlocks.map((b) => (b.id === block.id ? updatedBlock : b)),
+      settings: resultingSettings,
+    };
+  });
+  return { block: updatedBlock, settings: resultingSettings };
+}
+
+export async function logStudySession(
+  session: StudySessionLog,
+  currentSettings: UserSettings
+): Promise<{ session: StudySessionLog; settings: UserSettings }> {
+  const clean: StudySessionLog = {
+    ...session,
+    ownerId: LOCAL_USER_ID,
+    subject: session.subject.trim().slice(0, 60) || 'General study',
+    durationMinutes: clamp(session.durationMinutes, 1, 360),
+    pointsAwarded: clamp(session.pointsAwarded, 0, 500),
+    completedAt: new Date().toISOString().slice(0, 40),
+  };
+  let resultingSettings = currentSettings;
+  updateStore((data) => {
+    const newBalance = clamp(data.settings.pointsBalance + clean.pointsAwarded, 0, 10000000);
+    const newTotal = clamp(data.settings.totalPointsEarned + clean.pointsAwarded, 0, 10000000);
+    resultingSettings = {
+      ...data.settings,
+      pointsBalance: newBalance,
+      totalPointsEarned: newTotal,
+    };
+    return {
+      ...data,
+      studySessions: [clean, ...data.studySessions],
+      settings: resultingSettings,
+    };
+  });
+  return { session: clean, settings: resultingSettings };
+}
+
+export async function saveReadingGoal(goal: ReadingGoal): Promise<ReadingGoal> {
+  const targetPages = clamp(goal.targetPages, 1, 10000);
+  const clean: ReadingGoal = {
+    ...goal,
+    ownerId: LOCAL_USER_ID,
+    title: goal.title.trim().slice(0, LIMITS.titleMax) || 'Book',
+    author: goal.author.trim().slice(0, 80),
+    currentPage: clamp(goal.currentPage, 0, targetPages),
+    targetPages,
+    dueDate: /^\d{4}-\d{2}-\d{2}$/.test(goal.dueDate) ? goal.dueDate : '',
+    notes: goal.notes.trim().slice(0, LIMITS.descMax),
+  };
+  updateStore((data) => {
+    const idx = data.readingGoals.findIndex((g) => g.id === clean.id);
+    const readingGoals =
+      idx >= 0
+        ? data.readingGoals.map((g) => (g.id === clean.id ? clean : g))
+        : [...data.readingGoals, clean];
+    return { ...data, readingGoals };
+  });
+  return clean;
+}
+
+export async function deleteReadingGoal(goalId: string): Promise<void> {
+  updateStore((data) => ({
+    ...data,
+    readingGoals: data.readingGoals.filter((g) => g.id !== goalId),
+  }));
+}
+
+export async function saveGradeGoal(goal: GradeGoal): Promise<GradeGoal> {
+  const clean: GradeGoal = {
+    ...goal,
+    ownerId: LOCAL_USER_ID,
+    subject: goal.subject.trim().slice(0, 80) || 'Subject',
+    currentGrade: Math.max(0, Math.min(100, Math.round(Number(goal.currentGrade) || 0))),
+    targetGrade: Math.max(0, Math.min(100, Math.round(Number(goal.targetGrade) || 0))),
+    examDate: /^\d{4}-\d{2}-\d{2}$/.test(goal.examDate) ? goal.examDate : '',
+    notes: goal.notes.trim().slice(0, LIMITS.descMax),
+  };
+  updateStore((data) => {
+    const idx = data.gradeGoals.findIndex((g) => g.id === clean.id);
+    const gradeGoals =
+      idx >= 0
+        ? data.gradeGoals.map((g) => (g.id === clean.id ? clean : g))
+        : [...data.gradeGoals, clean];
+    return { ...data, gradeGoals };
+  });
+  return clean;
+}
+
+export async function deleteGradeGoal(goalId: string): Promise<void> {
+  updateStore((data) => ({
+    ...data,
+    gradeGoals: data.gradeGoals.filter((g) => g.id !== goalId),
   }));
 }

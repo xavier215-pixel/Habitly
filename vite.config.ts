@@ -18,8 +18,8 @@ export default defineConfig(() => {
           name: 'Habitly — Habits, Routines & Calendar',
           short_name: 'Habitly',
           description: 'Track daily habits, routines, and workouts with Google and Apple Calendar sync, streak analytics, rewards, and reminders.',
-          theme_color: '#1F5E45',
-          background_color: '#F7F8F7',
+          theme_color: '#9B6CFF',
+          background_color: '#090B14',
           display: 'standalone',
           start_url: '/',
           scope: '/',
@@ -106,6 +106,7 @@ export default defineConfig(() => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
+      ws: process.env.DISABLE_HMR === 'true' ? (false as const) : undefined,
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },

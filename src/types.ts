@@ -10,9 +10,13 @@ export type RewardCategory = 'treat' | 'leisure' | 'gear' | 'milestone' | 'custo
 
 export type ReminderSourceType = 'habit' | 'routine' | 'workout' | 'custom';
 
-export type NavTab = 'today' | 'calendar' | 'routines' | 'workouts' | 'meals' | 'analytics' | 'rewards' | 'reminders';
+export type NavTab = 'today' | 'assistant' | 'calendar' | 'study' | 'routines' | 'workouts' | 'meals' | 'health' | 'analytics' | 'rewards' | 'reminders';
 
 export type MealSlot = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+export type EventCategory = 'school' | 'home';
+
+export type MoodRating = 1 | 2 | 3 | 4 | 5;
 
 export interface UserSettings {
   ownerId: string;
@@ -27,6 +31,7 @@ export interface UserSettings {
   googleSyncEnabled: boolean;
   appleCalendarLabel: string;
   weekStartsOn: 0 | 1;
+  profileAvatarDataUrl?: string;
 }
 
 export interface Habit {
@@ -151,6 +156,89 @@ export interface ImportedCalendarEvent {
   endIso: string;
   allDay: boolean;
   source: 'apple_ics';
+}
+
+export interface CalendarEventItem {
+  id: string;
+  ownerId: string;
+  title: string;
+  date: string; // YYYY-MM-DD
+  time: string; // HH:mm or ''
+  endTime: string; // HH:mm or ''
+  allDay: boolean;
+  category: EventCategory;
+  notes: string;
+}
+
+export const EVENT_CATEGORIES: { value: EventCategory; label: string; color: string }[] = [
+  { value: 'school', label: 'School', color: '#DC2626' },
+  { value: 'home', label: 'Home', color: '#2563EB' },
+];
+
+export interface DailyHealthLog {
+  date: string; // YYYY-MM-DD
+  ownerId: string;
+  sleepHours: number;
+  sleepQuality: MoodRating;
+  bedTime: string;
+  wakeTime: string;
+  waterMl: number;
+  waterGoalMl: number;
+  steps: number;
+  stepsGoal: number;
+  activeMinutes: number;
+  activeMinutesGoal: number;
+  movementNotes: string;
+  energy: MoodRating;
+  mood: MoodRating;
+  stress: MoodRating;
+  checkInDone: boolean;
+  checkInNotes: string;
+  updatedAt: string;
+}
+
+export interface StudyBlock {
+  id: string;
+  ownerId: string;
+  title: string;
+  subject: string;
+  startTime: string;
+  durationMinutes: number;
+  daysOfWeek: number[];
+  completedDates: string[];
+  pointsReward: number;
+  notes: string;
+}
+
+export interface StudySessionLog {
+  id: string;
+  ownerId: string;
+  date: string; // YYYY-MM-DD
+  subject: string;
+  durationMinutes: number;
+  pointsAwarded: number;
+  completedAt: string;
+}
+
+export interface ReadingGoal {
+  id: string;
+  ownerId: string;
+  title: string;
+  author: string;
+  currentPage: number;
+  targetPages: number;
+  dueDate: string; // YYYY-MM-DD or ''
+  notes: string;
+}
+
+export interface GradeGoal {
+  id: string;
+  ownerId: string;
+  subject: string;
+  currentGrade: number; // 0..100
+  targetGrade: number; // 0..100
+  examDate: string; // YYYY-MM-DD or ''
+  notes: string;
 }
 
 export interface MealRecipe {
