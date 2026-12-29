@@ -1,0 +1,6 @@
+{
+  "name": "Habitly",
+  "description": "A personal habit tracker with a built-in calendar syncing with Google Calendar and Apple Calendar, daily routines, workout routines, streak analytics, custom rewards, reminders, push notifications, and dark mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
